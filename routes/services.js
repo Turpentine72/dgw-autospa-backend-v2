@@ -5,12 +5,17 @@ const {
   getAdminServices,
   createService,
   updateService,
-  deleteService
+  deleteService,
+  getServiceById      // ← new import
 } = require('../controllers/serviceController');
 const { protect, authorize } = require('../middleware/auth');
-const upload = require('../middleware/upload');   // multer config
+const upload = require('../middleware/upload');
 
+// Public
 router.get('/', getServices);
+router.get('/:id', getServiceById);          // ← new route for single service
+
+// Admin
 router.get('/admin/all', protect, authorize('Super Admin', 'Manager'), getAdminServices);
 router.post('/', protect, authorize('Super Admin', 'Manager'), upload.single('image'), createService);
 router.put('/:id', protect, authorize('Super Admin', 'Manager'), upload.single('image'), updateService);

@@ -9,6 +9,12 @@ const reviewSchema = new mongoose.Schema({
   status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   reply: { type: String },
   repliedAt: { type: Date },
+
+  // 👇 NEW FIELDS for richer testimonials
+  clientRole: { type: String },
+  companyName: { type: String },
+  clientImage: { type: String },
+  isFeatured: { type: Boolean, default: false },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Review', reviewSchema);
