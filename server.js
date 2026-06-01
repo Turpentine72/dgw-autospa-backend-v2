@@ -83,6 +83,7 @@ app.use('/api/promotion-bookings', require('./routes/promotionBookings'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/admins', require('./routes/admins'));
 app.use('/api/settings', require('./routes/settings'));
+app.use('/api/legal', require('./routes/legal'));
 app.use('/api/stats', require('./routes/stats'));
 app.use('/api/promo-codes', require('./routes/promoCodes'));
 

@@ -26,15 +26,18 @@ exports.canAccessRoute = (role, route) => {
     '/admin/bookings': 'View Bookings',
     '/admin/services': 'Manage Services',
     '/admin/customers': 'Manage Customers',
-    '/admin/admin-users': 'Manage Admins',
-    '/admin/reports': 'View Reports',
-    '/admin/settings': 'Manage Settings',
+    '/admin/contacts': 'Manage Customers',
     '/admin/gallery': 'Manage Gallery',
     '/admin/reviews': 'Manage Reviews',
     '/admin/team': 'Manage Team',
     '/admin/promotion-bookings': 'Manage Promotion Bookings',
+    '/admin/promo-codes': 'Manage Promotion Bookings',
+    '/admin/reports': 'View Reports',
+    '/admin/admin-users': 'Manage Admins',
+    '/admin/settings': 'Manage Settings',
+    '/admin/legal': 'Manage Settings',  
   };
   const permission = routePermissions[route];
-  if (!permission) return true;
+  if (!permission) return true;  
   return exports.hasPermission(role, permission);
 };
